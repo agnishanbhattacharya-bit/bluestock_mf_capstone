@@ -1,0 +1,12 @@
+# Database files are rebuilt from sql/schema.sql, so they stay out of GitHub
+*.db
+
+# Python and Jupyter leftovers
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets and system files
+.env
+Thumbs.db
+desktop.ini

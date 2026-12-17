@@ -1,0 +1,6 @@
+* text=auto
+# Keep data files exactly as they are
+*.csv -text
+*.png binary
+*.pdf binary
+*.pbix binary

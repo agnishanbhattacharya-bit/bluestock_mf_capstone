@@ -1,0 +1,18 @@
+{
+  "name": "Bluestock",
+  "dataColors": ["#4154F1", "#F5950D", "#012970", "#8B7CF6", "#15803D", "#C2410C", "#0E7490", "#78797B"],
+  "good": "#15803D",
+  "neutral": "#F5950D",
+  "bad": "#DC2626",
+  "minimum": "#E4E7FD",
+  "center": "#8C98F6",
+  "maximum": "#012970",
+  "background": "#FFFFFF",
+  "foreground": "#012970",
+  "tableAccent": "#4154F1",
+  "textClasses": {
+    "title": {"fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#012970"},
+    "label": {"fontFace": "Segoe UI", "fontSize": 10, "color": "#4B5563"},
+    "callout": {"fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#012970"}
+  }
+}
