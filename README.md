@@ -2,7 +2,7 @@
 
 Capstone project: an ETL pipeline, SQLite database, analysis notebooks and Power BI dashboard for 40 Indian mutual fund schemes.
 
-Status: Day 1 of 7, data ingestion.
+Status: data ingestion done, data cleaning done, database load in progress.
 
 ## Setup
 
@@ -19,9 +19,14 @@ pip install -r requirements.txt
 ```
 python scripts/data_ingestion.py
 python scripts/live_nav_fetch.py
+python scripts/data_cleaning.py
 ```
 
-The first loads all 10 datasets and writes `reports/data_quality_summary.md`. The second downloads live NAV data from mfapi.in, so it needs an internet connection.
+1. `data_ingestion.py` loads all 10 datasets and writes `reports/data_quality_summary.md`.
+2. `live_nav_fetch.py` downloads live NAV data from mfapi.in, so it needs an internet connection.
+3. `data_cleaning.py` cleans and validates every dataset, saves them to `data/processed` and logs each check and change in `reports/cleaning_report.md`.
+
+The database design is in `sql/schema.sql`: a star schema with 2 dimension tables (funds and dates) and 9 fact tables.
 
 ## Folders
 
