@@ -2,7 +2,7 @@
 
 Capstone project: an ETL pipeline, SQLite database, analysis notebooks and Power BI dashboard for 40 Indian mutual fund schemes.
 
-Status: data ingestion done, data cleaning done, database load in progress.
+Status: data ingestion, cleaning and the SQLite database are done. Performance analysis is next.
 
 ## Setup
 
@@ -17,16 +17,23 @@ pip install -r requirements.txt
 ## Run
 
 ```
-python scripts/data_ingestion.py
-python scripts/live_nav_fetch.py
-python scripts/data_cleaning.py
+python scripts/etl_pipeline.py
+python scripts/run_queries.py
 ```
 
-1. `data_ingestion.py` loads all 10 datasets and writes `reports/data_quality_summary.md`.
-2. `live_nav_fetch.py` downloads live NAV data from mfapi.in, so it needs an internet connection.
-3. `data_cleaning.py` cleans and validates every dataset, saves them to `data/processed` and logs each check and change in `reports/cleaning_report.md`.
+1. `etl_pipeline.py` runs the full ETL: it cleans the 10 raw datasets, saves them to `data/processed`, rebuilds `data/db/bluestock_mf.db` from `sql/schema.sql` and checks that every row loaded. The checks are saved in `reports/db_load_check.md`, and every cleaning step in `reports/cleaning_report.md`.
+2. `run_queries.py` runs the 10 queries in `sql/queries.sql` and saves the results to `reports/query_results.md`.
 
-The database design is in `sql/schema.sql`: a star schema with 2 dimension tables (funds and dates) and 9 fact tables.
+Other scripts:
+
+- `data_ingestion.py` loads the raw files and writes a first data quality summary.
+- `live_nav_fetch.py` downloads live NAV data from mfapi.in (needs an internet connection).
+
+## Database
+
+A star schema with 2 dimension tables (`dim_fund`, `dim_date`) and 9 fact tables, about 89,000 rows in all. Every table and column is described in `data_dictionary.md`.
+
+The `.db` file is not stored in GitHub. Run `etl_pipeline.py` to build it, which takes a few seconds.
 
 ## Folders
 
