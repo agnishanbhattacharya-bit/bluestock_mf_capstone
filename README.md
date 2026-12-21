@@ -2,7 +2,7 @@
 
 Capstone project: an ETL pipeline, SQLite database, analysis notebooks and Power BI dashboard for 40 Indian mutual fund schemes.
 
-Status: data ingestion, cleaning and the SQLite database are done. Performance analysis is next.
+Status: data ingestion, cleaning, the SQLite database and the performance analysis are done. Exploratory analysis is next.
 
 ## Setup
 
@@ -19,10 +19,12 @@ pip install -r requirements.txt
 ```
 python scripts/etl_pipeline.py
 python scripts/run_queries.py
+python scripts/compute_metrics.py
 ```
 
 1. `etl_pipeline.py` runs the full ETL: it cleans the 10 raw datasets, saves them to `data/processed`, rebuilds `data/db/bluestock_mf.db` from `sql/schema.sql` and checks that every row loaded. The checks are saved in `reports/db_load_check.md`, and every cleaning step in `reports/cleaning_report.md`.
 2. `run_queries.py` runs the 10 queries in `sql/queries.sql` and saves the results to `reports/query_results.md`.
+3. `compute_metrics.py` calculates CAGR, Sharpe, Sortino, alpha, beta, maximum drawdown and the fund scorecard from the NAV history. Tables go to `reports/metrics` and the benchmark chart to `reports/charts`.
 
 Other scripts:
 
@@ -46,8 +48,8 @@ The `.db` file is not stored in GitHub. Run `etl_pipeline.py` to build it, which
 | `scripts` | Python scripts |
 | `sql` | Database schema and queries |
 | `dashboard` | Power BI file |
-| `reports` | Reports, charts and the presentation |
+| `reports` | Metric tables, charts, reports and the presentation |
 
 ## Data note
 
-NAV values and investor transactions are partly or fully simulated, as stated in the project brief. Results are for learning and are not investment advice.
+NAV values and investor transactions are partly or fully simulated, as stated in the project brief. The NAV and index series are not related to each other: Nifty 50 and Nifty 100 have almost no correlation, and neither do the Regular and Direct plans of one fund. Beta comes out near zero for every fund, so the rankings only describe this dataset. Nothing here is investment advice.

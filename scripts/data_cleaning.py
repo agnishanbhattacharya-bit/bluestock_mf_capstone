@@ -142,8 +142,11 @@ def add_daily_return(df: pd.DataFrame, group: str, value_col: str, log: list[str
     df["daily_return_pct"] = (df.groupby(group)[value_col].pct_change() * 100).round(4)
     df["is_large_move"] = df["daily_return_pct"].abs() > LARGE_MOVE * 100
     moves = int(df["is_large_move"].sum())
-    log.append(f"Flagged {moves} days where {label} moved more than "
-               f"{LARGE_MOVE:.0%} (`is_large_move`). Kept, as they are possible.")
+    if moves:
+        log.append(f"Flagged {moves} days where {label} moved more than {LARGE_MOVE:.0%} "
+                   "(`is_large_move`). Kept, as moves like that do happen.")
+    else:
+        log.append(f"No day where {label} moved more than {LARGE_MOVE:.0%}.")
     return df
 
 

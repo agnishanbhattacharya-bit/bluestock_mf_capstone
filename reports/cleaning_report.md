@@ -24,7 +24,7 @@ Created by `scripts/data_cleaning.py`. Problem rows are flagged in the cleaned f
 ## 02 NAV history
 
 - Reindexed to all weekdays: no missing weekdays, so nothing needed filling.
-- Flagged 9 days where a fund's NAV moved more than 5% (`is_large_move`). Kept, as they are possible.
+- Flagged 9 days where a fund's NAV moved more than 5% (`is_large_move`). Kept, as moves like that do happen.
 - Rows: 46,000 in, 46,000 out.
 
 ## 03 AUM by fund house
@@ -85,5 +85,5 @@ Created by `scripts/data_cleaning.py`. Problem rows are flagged in the cleaned f
 ## 10 Benchmark indices
 
 - Reindexed to all weekdays: no missing weekdays, so nothing needed filling.
-- Flagged 0 days where an index moved more than 5% (`is_large_move`). Kept, as they are possible.
+- No day where an index moved more than 5%.
 - 7 indices, 8,050 rows.
