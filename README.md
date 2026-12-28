@@ -48,6 +48,20 @@ On Linux or Mac, the same schedule in cron is:
 
 The live NAVs are kept apart from the NAV history used in the analysis, because five of the six codes in the brief belong to other funds.
 
+## Weekly email report
+
+`python scripts/weekly_report.py` saves a weekly summary as an HTML page in `reports/weekly`: how the funds and indices moved, the best and weakest funds, unusually bad days and the latest live NAVs. Add `--date 2026-03-13` for an earlier week.
+
+To email it as well, create a file called `.env` in the project folder and add `--send` to the command:
+
+```
+EMAIL_USER=you@gmail.com
+EMAIL_PASSWORD=your Gmail app password
+EMAIL_TO=person@example.com
+```
+
+`.env` is never uploaded to GitHub. `scripts/schedule_weekly_report.bat` sends the report every Friday at 8:30 PM on Windows.
+
 ## Notebooks
 
 | Notebook | Covers |
@@ -64,11 +78,15 @@ GitHub doesn't show the Plotly charts in notebook 03. Each one has a static copy
 
 ## Web app
 
+Live at https://bluestockcapstone.streamlit.app
+
+To run it on your own computer:
+
 ```
 streamlit run app/streamlit_app.py
 ```
 
-Opens in the browser with four tabs: industry trends, fund comparison, investors and the fund recommender. It reads the CSV files, so it doesn't need the database.
+It has four tabs: industry trends, fund comparison, investors and the fund recommender. It reads the CSV files, so it doesn't need the database.
 
 ## Dashboard
 

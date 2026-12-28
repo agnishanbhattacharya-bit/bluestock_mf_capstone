@@ -72,12 +72,12 @@ def industry_tab(d):
     latest = aum[aum["date"] == aum["date"].max()]
     last, year_ago = sip.iloc[-1], sip.iloc[-13]
     a, b, c, e = st.columns(4)
-    a.metric("AUM, 10 fund houses", f"Rs. {latest['aum_lakh_crore'].sum():.1f} lakh cr")
-    b.metric("SIP inflow, Dec 2025", f"Rs. {last['sip_inflow_crore']:,.0f} cr",
+    a.metric("AUM, 10 houses (Rs. lakh cr)", f"{latest['aum_lakh_crore'].sum():.1f}")
+    b.metric("SIP inflow, Dec 2025 (Rs. cr)", f"{last['sip_inflow_crore']:,.0f}",
              f"{last['sip_inflow_crore'] / year_ago['sip_inflow_crore'] - 1:.0%} in a year")
-    c.metric("Active SIP accounts", f"{last['active_sip_accounts_crore']:.2f} cr",
+    c.metric("Active SIP accounts (cr)", f"{last['active_sip_accounts_crore']:.2f}",
              f"{last['active_sip_accounts_crore'] / year_ago['active_sip_accounts_crore'] - 1:.0%} in a year")
-    e.metric("Folios", f"{folios['total_folios_crore'].iloc[-1]:.2f} cr")
+    e.metric("Folios (cr)", f"{folios['total_folios_crore'].iloc[-1]:.2f}")
 
     left, right = st.columns(2)
     with left:
