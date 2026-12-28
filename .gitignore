@@ -6,6 +6,9 @@
 __pycache__/
 .ipynb_checkpoints/
 
+# Log of the daily NAV update
+logs/
+
 # Secrets and system files
 .env
 Thumbs.db

@@ -1,0 +1,323 @@
+amfi_code,stock_name,sector,weight_pct
+100016,Wipro Ltd,IT,25.9
+100016,Maruti Suzuki India Ltd,Automobile,14.84
+100016,Hindustan Unilever Ltd,FMCG,11.68
+100016,Sun Pharmaceutical Industries,Pharma,11.53
+100016,Dr. Reddy's Laboratories,Pharma,9.03
+100016,Bajaj Finance Ltd,NBFC,7.01
+100016,Reliance Industries Ltd,Energy,6.09
+100016,NTPC Ltd,Utilities,5.61
+100016,Cipla Ltd,Pharma,4.92
+100016,ICICI Bank Ltd,Banking,3.39
+100033,Mahindra & Mahindra Ltd,Automobile,26.07
+100033,Axis Bank Ltd,Banking,18.21
+100033,State Bank of India,Banking,10.29
+100033,Bajaj Finance Ltd,NBFC,9.86
+100033,Power Grid Corporation,Utilities,8.59
+100033,Larsen & Toubro Ltd,Infrastructure,7.47
+100033,ICICI Bank Ltd,Banking,7.47
+100033,Bharti Airtel Ltd,Telecom,7.38
+100033,Infosys Ltd,IT,4.66
+101206,Mahindra & Mahindra Ltd,Automobile,19.02
+101206,Axis Bank Ltd,Banking,18.86
+101206,Larsen & Toubro Ltd,Infrastructure,14.91
+101206,Reliance Industries Ltd,Energy,10.11
+101206,Power Grid Corporation,Utilities,9.9
+101206,Cipla Ltd,Pharma,6.25
+101206,IndusInd Bank Ltd,Banking,6.23
+101206,Maruti Suzuki India Ltd,Automobile,5.99
+101206,Bharti Airtel Ltd,Telecom,5.2
+101206,Sun Pharmaceutical Industries,Pharma,3.54
+101207,Sun Pharmaceutical Industries,Pharma,35.07
+101207,Adani Ports & SEZ Ltd,Infrastructure,19.26
+101207,Mahindra & Mahindra Ltd,Automobile,12.01
+101207,UltraTech Cement Ltd,Cement,10.31
+101207,Reliance Industries Ltd,Energy,8.1
+101207,HCL Technologies Ltd,IT,7.7
+101207,Tata Motors Ltd,Automobile,4.84
+101207,Larsen & Toubro Ltd,Infrastructure,2.7
+102885,NTPC Ltd,Utilities,28.95
+102885,IndusInd Bank Ltd,Banking,21.75
+102885,Maruti Suzuki India Ltd,Automobile,14.32
+102885,Grasim Industries Ltd,Diversified,7.59
+102885,HCL Technologies Ltd,IT,7.11
+102885,Sun Pharmaceutical Industries,Pharma,7.05
+102885,Adani Ports & SEZ Ltd,Infrastructure,6.59
+102885,Nestle India Ltd,FMCG,5.26
+102885,Kotak Mahindra Bank,Banking,1.38
+102886,Titan Company Ltd,Consumer Goods,18.99
+102886,Tata Motors Ltd,Automobile,14.13
+102886,Asian Paints Ltd,Paints,12.56
+102886,Infosys Ltd,IT,12.23
+102886,Nestle India Ltd,FMCG,8.39
+102886,NTPC Ltd,Utilities,7.45
+102886,Reliance Industries Ltd,Energy,7.29
+102886,Power Grid Corporation,Utilities,6.26
+102886,Larsen & Toubro Ltd,Infrastructure,5.69
+102886,Cipla Ltd,Pharma,4.96
+102886,Bharti Airtel Ltd,Telecom,2.03
+102887,Cipla Ltd,Pharma,19.73
+102887,Dr. Reddy's Laboratories,Pharma,19.31
+102887,Grasim Industries Ltd,Diversified,12.16
+102887,Kotak Mahindra Bank,Banking,10.95
+102887,Infosys Ltd,IT,10.14
+102887,State Bank of India,Banking,8.37
+102887,HDFC Bank Ltd,Banking,5.85
+102887,Mahindra & Mahindra Ltd,Automobile,4.77
+102887,Maruti Suzuki India Ltd,Automobile,4.66
+102887,Adani Ports & SEZ Ltd,Infrastructure,4.07
+118632,Bharti Airtel Ltd,Telecom,30.44
+118632,Nestle India Ltd,FMCG,13.33
+118632,Sun Pharmaceutical Industries,Pharma,12.5
+118632,Grasim Industries Ltd,Diversified,11.98
+118632,ICICI Bank Ltd,Banking,10.91
+118632,Divi's Laboratories,Pharma,9.85
+118632,HDFC Bank Ltd,Banking,6.57
+118632,Adani Ports & SEZ Ltd,Infrastructure,4.44
+118633,Axis Bank Ltd,Banking,20.73
+118633,Wipro Ltd,IT,14.41
+118633,Titan Company Ltd,Consumer Goods,12.43
+118633,HCL Technologies Ltd,IT,11.14
+118633,Divi's Laboratories,Pharma,10.94
+118633,Bajaj Finance Ltd,NBFC,9.38
+118633,IndusInd Bank Ltd,Banking,5.4
+118633,Kotak Mahindra Bank,Banking,4.59
+118633,Hindustan Unilever Ltd,FMCG,4.25
+118633,HDFC Bank Ltd,Banking,3.46
+118633,Mahindra & Mahindra Ltd,Automobile,3.27
+118634,Nestle India Ltd,FMCG,13.59
+118634,Wipro Ltd,IT,12.32
+118634,Titan Company Ltd,Consumer Goods,12.26
+118634,Axis Bank Ltd,Banking,11.75
+118634,Hindustan Unilever Ltd,FMCG,11.64
+118634,Adani Ports & SEZ Ltd,Infrastructure,9.9
+118634,UltraTech Cement Ltd,Cement,8.68
+118634,IndusInd Bank Ltd,Banking,8.64
+118634,Maruti Suzuki India Ltd,Automobile,8.09
+118634,Bharti Airtel Ltd,Telecom,3.13
+118635,State Bank of India,Banking,17.85
+118635,Tata Consultancy Services,IT,15.83
+118635,Asian Paints Ltd,Paints,14.28
+118635,UltraTech Cement Ltd,Cement,14.01
+118635,HCL Technologies Ltd,IT,13.45
+118635,Wipro Ltd,IT,10.07
+118635,Bajaj Finance Ltd,NBFC,8.39
+118635,Titan Company Ltd,Consumer Goods,6.11
+119092,Infosys Ltd,IT,38.18
+119092,Hindustan Unilever Ltd,FMCG,15.87
+119092,ICICI Bank Ltd,Banking,10.79
+119092,HCL Technologies Ltd,IT,10.51
+119092,Divi's Laboratories,Pharma,8.1
+119092,NTPC Ltd,Utilities,4.49
+119092,Larsen & Toubro Ltd,Infrastructure,4.24
+119092,Adani Ports & SEZ Ltd,Infrastructure,3.55
+119092,Kotak Mahindra Bank,Banking,3.27
+119092,Grasim Industries Ltd,Diversified,0.99
+119093,Bajaj Finance Ltd,NBFC,20.22
+119093,HCL Technologies Ltd,IT,16.39
+119093,State Bank of India,Banking,14.79
+119093,Larsen & Toubro Ltd,Infrastructure,10.68
+119093,Divi's Laboratories,Pharma,10.52
+119093,Wipro Ltd,IT,10.28
+119093,Axis Bank Ltd,Banking,6.64
+119093,Bharti Airtel Ltd,Telecom,4.36
+119093,Asian Paints Ltd,Paints,3.55
+119093,Maruti Suzuki India Ltd,Automobile,2.57
+119094,Hindustan Unilever Ltd,FMCG,23.17
+119094,Maruti Suzuki India Ltd,Automobile,14.67
+119094,Asian Paints Ltd,Paints,13.67
+119094,Sun Pharmaceutical Industries,Pharma,11.0
+119094,HDFC Bank Ltd,Banking,10.59
+119094,Adani Ports & SEZ Ltd,Infrastructure,7.97
+119094,State Bank of India,Banking,7.59
+119094,Cipla Ltd,Pharma,7.47
+119094,Larsen & Toubro Ltd,Infrastructure,3.88
+119095,Hindustan Unilever Ltd,FMCG,17.8
+119095,Adani Ports & SEZ Ltd,Infrastructure,16.75
+119095,Wipro Ltd,IT,10.69
+119095,UltraTech Cement Ltd,Cement,7.98
+119095,Mahindra & Mahindra Ltd,Automobile,7.76
+119095,Tata Motors Ltd,Automobile,7.7
+119095,Infosys Ltd,IT,7.67
+119095,Bharti Airtel Ltd,Telecom,7.07
+119095,Power Grid Corporation,Utilities,5.91
+119095,Tata Consultancy Services,IT,5.89
+119095,Axis Bank Ltd,Banking,4.77
+119551,HCL Technologies Ltd,IT,18.22
+119551,Bharti Airtel Ltd,Telecom,13.94
+119551,Power Grid Corporation,Utilities,13.85
+119551,HDFC Bank Ltd,Banking,11.19
+119551,Asian Paints Ltd,Paints,10.25
+119551,Grasim Industries Ltd,Diversified,9.9
+119551,NTPC Ltd,Utilities,7.48
+119551,Maruti Suzuki India Ltd,Automobile,7.2
+119551,Dr. Reddy's Laboratories,Pharma,4.76
+119551,Divi's Laboratories,Pharma,3.21
+119552,Tata Motors Ltd,Automobile,17.88
+119552,Maruti Suzuki India Ltd,Automobile,14.6
+119552,Infosys Ltd,IT,10.55
+119552,Cipla Ltd,Pharma,10.44
+119552,ICICI Bank Ltd,Banking,10.19
+119552,Divi's Laboratories,Pharma,7.39
+119552,Dr. Reddy's Laboratories,Pharma,6.25
+119552,Sun Pharmaceutical Industries,Pharma,6.14
+119552,Bajaj Finance Ltd,NBFC,5.86
+119552,Power Grid Corporation,Utilities,5.52
+119552,UltraTech Cement Ltd,Cement,5.19
+119598,Reliance Industries Ltd,Energy,16.5
+119598,Infosys Ltd,IT,15.16
+119598,Wipro Ltd,IT,13.66
+119598,Axis Bank Ltd,Banking,10.96
+119598,Mahindra & Mahindra Ltd,Automobile,8.18
+119598,Power Grid Corporation,Utilities,7.19
+119598,Grasim Industries Ltd,Diversified,7.14
+119598,NTPC Ltd,Utilities,5.59
+119598,UltraTech Cement Ltd,Cement,5.32
+119598,Tata Motors Ltd,Automobile,3.71
+119598,Kotak Mahindra Bank,Banking,3.56
+119598,Tata Consultancy Services,IT,3.02
+119599,Grasim Industries Ltd,Diversified,28.25
+119599,ICICI Bank Ltd,Banking,18.56
+119599,IndusInd Bank Ltd,Banking,15.52
+119599,Reliance Industries Ltd,Energy,13.47
+119599,Titan Company Ltd,Consumer Goods,10.69
+119599,Tata Motors Ltd,Automobile,6.74
+119599,Hindustan Unilever Ltd,FMCG,3.53
+119599,Dr. Reddy's Laboratories,Pharma,3.24
+120503,Nestle India Ltd,FMCG,20.69
+120503,Titan Company Ltd,Consumer Goods,15.92
+120503,Grasim Industries Ltd,Diversified,15.87
+120503,Bharti Airtel Ltd,Telecom,12.38
+120503,Mahindra & Mahindra Ltd,Automobile,10.22
+120503,Hindustan Unilever Ltd,FMCG,9.98
+120503,Reliance Industries Ltd,Energy,9.26
+120503,Infosys Ltd,IT,5.68
+120504,Power Grid Corporation,Utilities,17.37
+120504,Kotak Mahindra Bank,Banking,14.52
+120504,Axis Bank Ltd,Banking,13.17
+120504,Bajaj Finance Ltd,NBFC,9.17
+120504,NTPC Ltd,Utilities,8.76
+120504,ICICI Bank Ltd,Banking,7.92
+120504,Adani Ports & SEZ Ltd,Infrastructure,7.15
+120504,UltraTech Cement Ltd,Cement,7.07
+120504,Bharti Airtel Ltd,Telecom,5.92
+120504,Tata Motors Ltd,Automobile,5.15
+120504,Nestle India Ltd,FMCG,3.81
+120505,Sun Pharmaceutical Industries,Pharma,23.46
+120505,Tata Motors Ltd,Automobile,17.66
+120505,Cipla Ltd,Pharma,17.29
+120505,NTPC Ltd,Utilities,15.41
+120505,Kotak Mahindra Bank,Banking,8.0
+120505,Adani Ports & SEZ Ltd,Infrastructure,7.25
+120505,Asian Paints Ltd,Paints,5.99
+120505,Nestle India Ltd,FMCG,4.96
+120506,Kotak Mahindra Bank,Banking,21.47
+120506,Larsen & Toubro Ltd,Infrastructure,20.94
+120506,UltraTech Cement Ltd,Cement,18.4
+120506,Adani Ports & SEZ Ltd,Infrastructure,9.39
+120506,ICICI Bank Ltd,Banking,8.93
+120506,Bajaj Finance Ltd,NBFC,7.84
+120506,Hindustan Unilever Ltd,FMCG,6.98
+120506,HCL Technologies Ltd,IT,4.34
+120506,Reliance Industries Ltd,Energy,1.73
+120841,IndusInd Bank Ltd,Banking,22.44
+120841,Divi's Laboratories,Pharma,20.34
+120841,NTPC Ltd,Utilities,18.4
+120841,Reliance Industries Ltd,Energy,9.48
+120841,Dr. Reddy's Laboratories,Pharma,7.12
+120841,Power Grid Corporation,Utilities,5.39
+120841,Nestle India Ltd,FMCG,4.74
+120841,Tata Motors Ltd,Automobile,4.27
+120841,Grasim Industries Ltd,Diversified,3.95
+120841,State Bank of India,Banking,3.88
+120842,Tata Motors Ltd,Automobile,19.5
+120842,Axis Bank Ltd,Banking,18.15
+120842,Hindustan Unilever Ltd,FMCG,13.09
+120842,Bajaj Finance Ltd,NBFC,11.62
+120842,HCL Technologies Ltd,IT,8.98
+120842,Grasim Industries Ltd,Diversified,7.27
+120842,Mahindra & Mahindra Ltd,Automobile,7.16
+120842,Asian Paints Ltd,Paints,6.77
+120842,Wipro Ltd,IT,3.73
+120842,Divi's Laboratories,Pharma,3.72
+120843,NTPC Ltd,Utilities,19.94
+120843,Nestle India Ltd,FMCG,16.74
+120843,Grasim Industries Ltd,Diversified,15.39
+120843,Bharti Airtel Ltd,Telecom,9.96
+120843,Tata Motors Ltd,Automobile,9.59
+120843,Axis Bank Ltd,Banking,8.66
+120843,Infosys Ltd,IT,6.43
+120843,Wipro Ltd,IT,5.85
+120843,Asian Paints Ltd,Paints,4.89
+120843,Sun Pharmaceutical Industries,Pharma,2.55
+125497,Grasim Industries Ltd,Diversified,19.04
+125497,Infosys Ltd,IT,14.89
+125497,NTPC Ltd,Utilities,14.65
+125497,Titan Company Ltd,Consumer Goods,12.53
+125497,Wipro Ltd,IT,12.03
+125497,Nestle India Ltd,FMCG,11.81
+125497,Bajaj Finance Ltd,NBFC,10.03
+125497,UltraTech Cement Ltd,Cement,5.02
+125498,HDFC Bank Ltd,Banking,22.83
+125498,Titan Company Ltd,Consumer Goods,20.91
+125498,HCL Technologies Ltd,IT,14.53
+125498,State Bank of India,Banking,9.4
+125498,Larsen & Toubro Ltd,Infrastructure,9.17
+125498,ICICI Bank Ltd,Banking,8.97
+125498,Hindustan Unilever Ltd,FMCG,7.8
+125498,Maruti Suzuki India Ltd,Automobile,6.39
+148567,Grasim Industries Ltd,Diversified,22.93
+148567,Asian Paints Ltd,Paints,12.63
+148567,HCL Technologies Ltd,IT,12.18
+148567,ICICI Bank Ltd,Banking,11.51
+148567,Reliance Industries Ltd,Energy,11.42
+148567,Axis Bank Ltd,Banking,10.78
+148567,Bharti Airtel Ltd,Telecom,10.05
+148567,IndusInd Bank Ltd,Banking,8.49
+148568,State Bank of India,Banking,28.61
+148568,Power Grid Corporation,Utilities,17.04
+148568,HCL Technologies Ltd,IT,15.11
+148568,UltraTech Cement Ltd,Cement,12.75
+148568,Reliance Industries Ltd,Energy,8.08
+148568,Tata Consultancy Services,IT,6.77
+148568,Bharti Airtel Ltd,Telecom,6.44
+148568,ICICI Bank Ltd,Banking,5.19
+148569,Bharti Airtel Ltd,Telecom,25.53
+148569,ICICI Bank Ltd,Banking,14.12
+148569,Power Grid Corporation,Utilities,13.37
+148569,HDFC Bank Ltd,Banking,13.02
+148569,Kotak Mahindra Bank,Banking,12.68
+148569,Cipla Ltd,Pharma,7.63
+148569,HCL Technologies Ltd,IT,7.51
+148569,Tata Motors Ltd,Automobile,3.51
+148569,UltraTech Cement Ltd,Cement,2.61
+149322,Dr. Reddy's Laboratories,Pharma,18.28
+149322,Titan Company Ltd,Consumer Goods,17.77
+149322,HDFC Bank Ltd,Banking,14.66
+149322,Mahindra & Mahindra Ltd,Automobile,11.83
+149322,Larsen & Toubro Ltd,Infrastructure,10.85
+149322,Kotak Mahindra Bank,Banking,10.5
+149322,Reliance Industries Ltd,Energy,9.43
+149322,IndusInd Bank Ltd,Banking,3.48
+149322,Infosys Ltd,IT,3.19
+149323,Cipla Ltd,Pharma,22.84
+149323,NTPC Ltd,Utilities,16.38
+149323,Wipro Ltd,IT,15.9
+149323,Divi's Laboratories,Pharma,12.54
+149323,Axis Bank Ltd,Banking,8.07
+149323,UltraTech Cement Ltd,Cement,7.69
+149323,Sun Pharmaceutical Industries,Pharma,5.96
+149323,Maruti Suzuki India Ltd,Automobile,5.35
+149323,Asian Paints Ltd,Paints,5.27
+149324,Bajaj Finance Ltd,NBFC,19.71
+149324,Dr. Reddy's Laboratories,Pharma,17.19
+149324,Tata Consultancy Services,IT,13.17
+149324,Divi's Laboratories,Pharma,9.54
+149324,IndusInd Bank Ltd,Banking,7.63
+149324,Reliance Industries Ltd,Energy,6.95
+149324,Grasim Industries Ltd,Diversified,6.77
+149324,Cipla Ltd,Pharma,5.79
+149324,Adani Ports & SEZ Ltd,Infrastructure,5.31
+149324,ICICI Bank Ltd,Banking,4.11
+149324,NTPC Ltd,Utilities,2.04
+149324,Bharti Airtel Ltd,Telecom,1.79

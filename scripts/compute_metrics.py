@@ -134,6 +134,7 @@ def build_scorecard(funds, cagr_3yr, sharpe, alpha, drawdown):
     })
     card = funds[INFO].copy()
     card["score"] = sum(parts[name] * weight for name, weight in WEIGHTS.items())
+    card["score"] = card["score"].round(6)  # so equal scores get the same rank
     card["rank"] = card["score"].rank(ascending=False, method="min").astype(int)
     card["rank_in_sub_category"] = (card.groupby("sub_category")["score"]
                                     .rank(ascending=False, method="min").astype(int))
@@ -142,7 +143,8 @@ def build_scorecard(funds, cagr_3yr, sharpe, alpha, drawdown):
     card["alpha_annual_pct"] = alpha
     card["expense_ratio_pct"] = funds["expense_ratio_pct"]
     card["max_drawdown_pct"] = drawdown
-    return card.join(parts.add_suffix("_score")).sort_values("rank")
+    card = card.join(parts.add_suffix("_score"))
+    return card.sort_values(["rank", "sharpe_ratio"], ascending=[True, False])
 
 
 def compute_all(funds, nav, index):
