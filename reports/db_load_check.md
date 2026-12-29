@@ -1,6 +1,6 @@
 # Database load check
 
-Created by `scripts/etl_pipeline.py`. Database: `data/db/bluestock_mf.db`, built in 7.4 seconds.
+Created by `scripts/etl_pipeline.py`. Database: `data/db/bluestock_mf.db`, built in 10.9 seconds.
 
 | Table | Rows expected | Rows in database | Match |
 | --- | --- | --- | --- |

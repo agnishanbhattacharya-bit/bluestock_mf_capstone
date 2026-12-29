@@ -16,7 +16,7 @@ It takes ten mutual fund datasets, cleans them, loads them into a SQLite databas
 - Monthly SIP inflow grew 2.7 times in four years, to Rs. 31,002 crore in December 2025.
 - SBI is the largest of the ten fund houses with Rs. 12.5 lakh crore. Mirae Asset grew fastest, by 176% since March 2022.
 - Mirae Asset Large Cap ranks first on the fund scorecard with 84 out of 100.
-- A Regular plan costs 0.73 percentage points a year more than the Direct plan of the same fund, about Rs. 3.5 lakh over 20 years on a Rs. 5,000 monthly SIP.
+- A Regular plan costs 0.73 percentage points a year more than the Direct plan of the same fund, about Rs. 3.5 lakh over 20 years on a Rs. 5,000 monthly SIP. Some costs in the data look too high, so check them against AMFI first.
 - The NAV data is partly simulated, so fund rankings describe this dataset only. See the data note at the end.
 
 ## Setup
@@ -44,7 +44,7 @@ Each step can also be run by itself:
 | `data_ingestion.py` | Loads the raw files and writes a first data quality summary |
 | `etl_pipeline.py` | Cleans the 10 datasets, rebuilds the database and checks that every row loaded |
 | `run_queries.py` | Runs the 10 queries in `sql/queries.sql` |
-| `compute_metrics.py` | CAGR, Sharpe, Sortino, alpha, beta, maximum drawdown and the scorecard |
+| `compute_metrics.py` | CAGR, Sharpe, Sortino, alpha, beta, information ratio, maximum drawdown and the scorecard |
 | `advanced_metrics.py` | VaR, CVaR, cohorts, SIP continuity, sector concentration and rolling Sharpe |
 | `export_powerbi.py` | Saves the tables for the dashboard to `dashboard/data` |
 
@@ -63,11 +63,11 @@ On Linux or Mac, the same schedule in cron is:
 0 20 * * 1-5 cd /path/to/project && .venv/bin/python scripts/nav_update_job.py
 ```
 
-The live NAVs are kept apart from the NAV history used in the analysis, because five of the six codes in the brief belong to other funds.
+The live NAVs are kept apart from the NAV history used in the analysis, because five of the six codes in the brief belong to other funds. They are not loaded into the database, so the NAV history still ends on 29 May 2026.
 
 ## Weekly email report
 
-`python scripts/weekly_report.py` saves a weekly summary as an HTML page in `reports/weekly`: how the funds and indices moved, the best and weakest funds, unusually bad days and the latest live NAVs. Add `--date 2026-03-13` for an earlier week.
+`python scripts/weekly_report.py` saves a weekly summary as an HTML page in `reports/weekly`: how the funds and indices moved, the best and weakest funds, unusually bad days and the latest live NAVs. Add `--date 2026-03-13` for an earlier week. The fund and index tables use the NAV history, which ends on 29 May 2026, so only the live NAVs change from week to week.
 
 To email it as well, create a file called `.env` in the project folder and add `--send` to the command:
 

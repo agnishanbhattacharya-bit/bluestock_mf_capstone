@@ -125,7 +125,7 @@ Source: `08_investor_transactions.csv`. Rows: 32,778.
 
 ## fact_performance
 
-Return and risk figures for each scheme as published in the source file. They do not all match the NAV data, see cleaning report.
+Return and risk figures for each scheme as published in the source file. They don't match the NAV history, so don't use them for returns or ratios. The metrics calculated from NAV are in `reports/metrics`.
 
 Source: `07_scheme_performance.csv`. Rows: 40.
 

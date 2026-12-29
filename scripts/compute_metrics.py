@@ -122,6 +122,12 @@ def tracking_error(returns, market):
     return returns.sub(market.reindex(returns.index), axis=0).std() * np.sqrt(DAYS)
 
 
+def information_ratio(returns, market):
+    """Yearly return above the index per unit of tracking error."""
+    excess = returns.sub(market.reindex(returns.index), axis=0)
+    return excess.mean() / excess.std() * np.sqrt(DAYS)
+
+
 def rank_score(values, higher_is_better=True):
     """Turn a metric into 0 (worst fund) to 100 (best fund) by rank."""
     ranks = values.rank(ascending=higher_is_better)
@@ -173,6 +179,7 @@ def compute_all(funds, nav, index):
     ab = funds[INFO].join(alpha_beta(returns, market[MARKET]))
     ab["tracking_error_nifty100_pct"] = tracking_error(returns, market["NIFTY100"]) * 100
     ab["tracking_error_nifty50_pct"] = tracking_error(returns, market["NIFTY50"]) * 100
+    ab["information_ratio_nifty100"] = information_ratio(returns, market["NIFTY100"])
     dd = funds[INFO].join(max_drawdown(nav))
 
     card = build_scorecard(funds, cagr(nav, 3), sharpe["sharpe_ratio"],

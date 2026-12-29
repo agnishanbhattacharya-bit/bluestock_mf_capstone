@@ -106,8 +106,8 @@ CREATE TABLE fact_transactions (
     flag_below_min_sip  INTEGER NOT NULL CHECK (flag_below_min_sip IN (0, 1))
 );
 
--- Figures as published in 07_scheme_performance.csv. Our own metrics,
--- calculated from NAV, are added in the performance analysis.
+-- Figures as supplied in 07_scheme_performance.csv. They don't match the NAV
+-- history, so the analysis uses the metrics in reports/metrics instead.
 CREATE TABLE fact_performance (
     amfi_code                  TEXT PRIMARY KEY REFERENCES dim_fund (amfi_code),
     scheme_name                TEXT,
