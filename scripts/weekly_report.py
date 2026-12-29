@@ -47,6 +47,7 @@ def read_metric(name):
 
 
 def weekly_figures(end=None):
+    """Everything the report needs for the week ending on a date."""
     funds, nav, index = load_data()
     nav = nav.loc[:end] if end else nav
     if len(nav) <= WEEK:
@@ -102,16 +103,19 @@ def live_navs(path=LIVE_NAV_PATH):
 # layout uses tables.
 
 def pct(value):
+    """A change in % with its sign."""
     return f"{value:+.2f}%"
 
 
 def cell(text, align="left", colour="#1F2937", bold=False, extra=""):
+    """One table cell with its style."""
     weight = "bold" if bold else "normal"
     return (f'<td style="{FONT}font-size:14px;color:{colour};font-weight:{weight};'
             f'text-align:{align};padding:7px 8px;border-bottom:1px solid {LINE};{extra}">{text}</td>')
 
 
 def change_cell(value):
+    """A cell for a % change, blue for a rise and orange for a fall."""
     return cell(pct(value), "right", FALL if value < 0 else BLUE, True)
 
 
@@ -126,17 +130,20 @@ def html_table(headers, rows):
 
 
 def section(title, content, note=""):
+    """A heading with its content and an optional note."""
     note = f'<p style="{FONT}font-size:13px;color:{GREY};margin:8px 0 0;line-height:19px;">{note}</p>' if note else ""
     return (f'<tr><td style="padding:22px 28px 0;"><h2 style="{FONT}font-size:17px;color:{NAVY};'
             f'margin:0 0 8px;">{title}</h2>{content}{note}</td></tr>')
 
 
 def fund_rows(table):
+    """Table rows for a list of funds."""
     return [[cell(escape(r["name"])), cell(escape(r["sub_category"]), colour=GREY), change_cell(r["week"])]
             for _, r in table.iterrows()]
 
 
 def tiles(items):
+    """The row of headline numbers."""
     width = 100 // len(items)
     boxes = "".join(
         f'<td width="{width}%" style="{FONT}background:{PALE};border:4px solid #FFFFFF;padding:12px 10px;'
@@ -147,6 +154,7 @@ def tiles(items):
 
 
 def summary_line(fig):
+    """One sentence on the week."""
     equity = fig["equity"]
     up = int((equity["week"] > 0).sum())
     best = equity.loc[equity["week"].idxmax()]
@@ -156,6 +164,7 @@ def summary_line(fig):
 
 
 def build_html(fig):
+    """The whole email as one HTML page."""
     equity = fig["equity"].sort_values("week", ascending=False)
     fund_head = [("Fund", "left"), ("Category", "left"), ("Week", "right")]
     period = f"{fig['start']:%d %b %Y} to {fig['end']:%d %b %Y}"
@@ -245,6 +254,7 @@ def read_settings(path=ENV_PATH):
 
 
 def send(html, fig, settings):
+    """Send the report with the settings from .env."""
     message = EmailMessage()
     message["Subject"] = f"Weekly fund report, {fig['end']:%d %b %Y}"
     message["From"] = settings["EMAIL_USER"]
@@ -260,6 +270,7 @@ def send(html, fig, settings):
 
 
 def main(argv=None):
+    """Build the report, save it and send it if asked to."""
     parser = argparse.ArgumentParser(description="Weekly performance summary as an HTML email.")
     parser.add_argument("--date", help="week ending on this date, YYYY-MM-DD (default: latest)")
     parser.add_argument("--send", action="store_true", help="email the report as well as saving it")

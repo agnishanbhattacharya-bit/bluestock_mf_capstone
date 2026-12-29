@@ -25,6 +25,7 @@ RISK_GRADES = {
 
 
 def load_funds():
+    """Fund details with their Sharpe ratio and volatility."""
     funds = pd.read_csv(FUND_FILE, dtype={"amfi_code": str}).set_index("amfi_code")
     sharpe = pd.read_csv(SHARPE_FILE, dtype={"amfi_code": str}).set_index("amfi_code")
     return funds.join(sharpe[["sharpe_ratio", "volatility_pct"]])
@@ -42,6 +43,7 @@ def recommend(funds, appetite, count=3):
 
 
 def main():
+    """Print the three funds for the risk appetite given."""
     appetite = sys.argv[1] if len(sys.argv) > 1 else input("Risk appetite (Low/Moderate/High): ")
     try:
         top = recommend(load_funds(), appetite)

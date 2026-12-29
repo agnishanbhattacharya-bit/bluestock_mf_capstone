@@ -30,6 +30,7 @@ def combine():
 
 
 def update():
+    """Download the NAVs, save them and rebuild the database."""
     rows_before = len(pd.read_csv(OUT_PATH)) if OUT_PATH.is_file() else 0
     failed = live_nav_fetch.main()
     nav = combine()
@@ -39,6 +40,7 @@ def update():
 
 
 def main():
+    """Run the update and write what happened to the log."""
     LOG_PATH.parent.mkdir(exist_ok=True)
     with open(LOG_PATH, "a", encoding="utf-8") as log, redirect_stdout(log), redirect_stderr(log):
         print(f"\n=== {datetime.now():%a %d %b %Y %H:%M} ===")

@@ -56,6 +56,7 @@ AGE_GROUPS = ["18-25", "26-35", "36-45", "46-55", "56+"]
 
 
 def rows(n: int) -> str:
+    """Row count as text, such as 1 row or 25 rows."""
     return f"{n:,} row" if n == 1 else f"{n:,} rows"
 
 
@@ -64,6 +65,7 @@ class CleaningError(Exception):
 
 
 def read_raw(name: str) -> pd.DataFrame:
+    """Read one raw CSV, or stop with a clear error if it is missing."""
     path = RAW_DIR / name
     if not path.is_file():
         raise CleaningError(f"missing file {path}")
@@ -99,6 +101,7 @@ def parse_dates(df: pd.DataFrame, col: str, log: list[str]) -> pd.DataFrame:
 
 
 def drop_duplicates(df: pd.DataFrame, key: list[str], log: list[str]) -> pd.DataFrame:
+    """Remove repeated rows and log how many there were."""
     exact = int(df.duplicated().sum())
     if exact:
         log.append(f"Removed {rows(exact)} that were exact duplicates.")
@@ -138,6 +141,7 @@ def fill_to_weekdays(df: pd.DataFrame, group: str, date_col: str, value_col: str
 
 def add_daily_return(df: pd.DataFrame, group: str, value_col: str, log: list[str],
                      label: str) -> pd.DataFrame:
+    """Add the daily change in % and flag unusually large moves."""
     df = df.copy()
     df["daily_return_pct"] = (df.groupby(group)[value_col].pct_change() * 100).round(4)
     df["is_large_move"] = df["daily_return_pct"].abs() > LARGE_MOVE * 100
@@ -153,6 +157,7 @@ def add_daily_return(df: pd.DataFrame, group: str, value_col: str, log: list[str
 # ---------------------------------------------------------------- datasets
 
 def clean_fund_master(log: list[str]) -> pd.DataFrame:
+    """Scheme details, one row per scheme."""
     df = strip_text(read_raw("01_fund_master.csv"))
     df = drop_duplicates(df, ["amfi_code"], log)
     df = parse_dates(df, "launch_date", log)
@@ -184,6 +189,7 @@ def clean_fund_master(log: list[str]) -> pd.DataFrame:
 
 
 def clean_nav(log: list[str], codes: set[int]) -> pd.DataFrame:
+    """Daily NAV for every scheme, with gaps filled forward."""
     df = read_raw("02_nav_history.csv").rename(columns={"date": "nav_date"})
     rows_in = len(df)
     df = parse_dates(df, "nav_date", log)
@@ -208,6 +214,7 @@ def clean_nav(log: list[str], codes: set[int]) -> pd.DataFrame:
 
 
 def clean_aum(log: list[str], houses: set[str]) -> pd.DataFrame:
+    """AUM of the ten fund houses."""
     df = strip_text(read_raw("03_aum_by_fund_house.csv"))
     df = parse_dates(df, "date", log)
     df = drop_duplicates(df, ["date", "fund_house"], log)
@@ -231,6 +238,7 @@ def clean_aum(log: list[str], houses: set[str]) -> pd.DataFrame:
 
 
 def clean_sip(log: list[str]) -> pd.DataFrame:
+    """Monthly SIP inflows, with odd months flagged."""
     df = read_raw("04_monthly_sip_inflows.csv")
     df["month_date"] = pd.to_datetime(df["month"], format="%Y-%m", errors="coerce")
     if df["month_date"].isna().any():
@@ -267,6 +275,7 @@ def clean_sip(log: list[str]) -> pd.DataFrame:
 
 
 def clean_category_inflows(log: list[str]) -> pd.DataFrame:
+    """Monthly net inflow by fund category."""
     df = strip_text(read_raw("05_category_inflows.csv"))
     df["month_date"] = pd.to_datetime(df["month"], format="%Y-%m", errors="coerce")
     if df["month_date"].isna().any():
@@ -285,6 +294,7 @@ def clean_category_inflows(log: list[str]) -> pd.DataFrame:
 
 
 def clean_folios(log: list[str]) -> pd.DataFrame:
+    """Industry folio counts by fund type."""
     df = read_raw("06_industry_folio_count.csv")
     df["month_date"] = pd.to_datetime(df["month"], format="%Y-%m", errors="coerce")
     df = df.sort_values("month_date")
@@ -299,6 +309,7 @@ def clean_folios(log: list[str]) -> pd.DataFrame:
 
 
 def clean_performance(log: list[str], master: pd.DataFrame) -> pd.DataFrame:
+    """The performance figures supplied with the data."""
     df = strip_text(read_raw("07_scheme_performance.csv"))
     df = drop_duplicates(df, ["amfi_code"], log)
 
@@ -344,6 +355,7 @@ def clean_performance(log: list[str], master: pd.DataFrame) -> pd.DataFrame:
 
 
 def clean_transactions(log: list[str], codes: set[int], master: pd.DataFrame) -> pd.DataFrame:
+    """Investor transactions, with small SIPs flagged."""
     df = strip_text(read_raw("08_investor_transactions.csv"))
     rows_in = len(df)
 
@@ -409,6 +421,7 @@ def clean_transactions(log: list[str], codes: set[int], master: pd.DataFrame) ->
 
 
 def clean_holdings(log: list[str], master: pd.DataFrame) -> pd.DataFrame:
+    """Stocks held by each equity scheme."""
     df = strip_text(read_raw("09_portfolio_holdings.csv"))
     df["stock_symbol"] = df["stock_symbol"].str.upper()
     df = parse_dates(df, "portfolio_date", log)
@@ -434,6 +447,7 @@ def clean_holdings(log: list[str], master: pd.DataFrame) -> pd.DataFrame:
 
 
 def clean_benchmarks(log: list[str]) -> pd.DataFrame:
+    """Daily index values, with gaps filled forward."""
     df = strip_text(read_raw("10_benchmark_indices.csv"))
     df["index_name"] = df["index_name"].str.upper()
     df = parse_dates(df, "date", log)
@@ -486,6 +500,7 @@ def clean_all() -> tuple[dict[str, pd.DataFrame], dict[str, list[str]]]:
 
 
 def save(tables: dict[str, pd.DataFrame], logs: dict[str, list[str]]) -> None:
+    """Write the cleaned files and the cleaning report."""
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     lines = ["# Data cleaning report", "",
              "Created by `scripts/data_cleaning.py`. Problem rows are flagged in the cleaned "
@@ -502,6 +517,7 @@ def save(tables: dict[str, pd.DataFrame], logs: dict[str, list[str]]) -> None:
 
 
 def main() -> int:
+    """Clean all ten datasets and save them."""
     try:
         tables, logs = clean_all()
     except (CleaningError, pd.errors.ParserError, KeyError) as err:

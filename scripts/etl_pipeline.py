@@ -50,6 +50,7 @@ class LoadError(Exception):
 
 
 def get_engine(path: Path = DB_PATH):
+    """Database connection with foreign keys switched on."""
     engine = create_engine(f"sqlite:///{path.as_posix()}")
 
     @event.listens_for(engine, "connect")
@@ -135,6 +136,7 @@ def check(tables: dict[str, pd.DataFrame], engine) -> list[dict]:
 
 
 def write_check(results: list[dict], seconds: float) -> None:
+    """Save the row counts to reports/db_load_check.md."""
     lines = ["# Database load check", "",
              f"Created by `scripts/etl_pipeline.py`. Database: `data/db/bluestock_mf.db`, "
              f"built in {seconds:.1f} seconds.", "",
@@ -151,6 +153,7 @@ def write_check(results: list[dict], seconds: float) -> None:
 
 
 def main() -> int:
+    """Clean, load and check. Returns 0 if everything passed."""
     start = time.perf_counter()
     try:
         print("Cleaning the raw data...")

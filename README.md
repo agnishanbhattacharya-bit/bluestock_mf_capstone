@@ -1,8 +1,23 @@
 # Bluestock Mutual Fund Analytics
 
-Capstone project: an ETL pipeline, SQLite database, analysis notebooks and Power BI dashboard for 40 Indian mutual fund schemes.
+Capstone project for Bluestock Fintech by Agnishan Bhattacharya (intern ID BFDA183744).
 
-Status: the data pipeline, database, analysis, simulations, web app and Power BI dashboard are done. The final report and presentation are in progress.
+It takes ten mutual fund datasets, cleans them, loads them into a SQLite database and analyses 40 Indian schemes from ten fund houses: returns, risk, investors and industry trends. The results are in a Power BI dashboard, a web app, a report and a presentation.
+
+| Start here | |
+| --- | --- |
+| Report | `reports/Final_Report.pdf` |
+| Presentation | `reports/Bluestock_MF_Presentation.pptx` |
+| Dashboard | `dashboard/bluestock_mf_dashboard.pbix`, or `dashboard/Dashboard.pdf` without Power BI |
+| Web app | https://bluestockcapstone.streamlit.app |
+
+## Main results
+
+- Monthly SIP inflow grew 2.7 times in four years, to Rs. 31,002 crore in December 2025.
+- SBI is the largest of the ten fund houses with Rs. 12.5 lakh crore. Mirae Asset grew fastest, by 176% since March 2022.
+- Mirae Asset Large Cap ranks first on the fund scorecard with 84 out of 100.
+- A Regular plan costs 0.73 percentage points a year more than the Direct plan of the same fund, about Rs. 3.5 lakh over 20 years on a Rs. 5,000 monthly SIP.
+- The NAV data is partly simulated, so fund rankings describe this dataset only. See the data note at the end.
 
 ## Setup
 
@@ -17,22 +32,24 @@ pip install -r requirements.txt
 ## Run
 
 ```
-python scripts/etl_pipeline.py
-python scripts/run_queries.py
-python scripts/compute_metrics.py
-python scripts/advanced_metrics.py
-python scripts/export_powerbi.py
+python run_pipeline.py
 ```
 
-1. `etl_pipeline.py` runs the full ETL: it cleans the 10 raw datasets, saves them to `data/processed`, rebuilds `data/db/bluestock_mf.db` from `sql/schema.sql` and checks that every row loaded. The checks are saved in `reports/db_load_check.md`, and every cleaning step in `reports/cleaning_report.md`.
-2. `run_queries.py` runs the 10 queries in `sql/queries.sql` and saves the results to `reports/query_results.md`.
-3. `compute_metrics.py` calculates CAGR, Sharpe, Sortino, alpha, beta, maximum drawdown and the fund scorecard from the NAV history. Tables go to `reports/metrics` and the benchmark chart to `reports/charts`.
-4. `advanced_metrics.py` calculates VaR, CVaR, investor cohorts, SIP continuity and sector concentration, and draws the rolling Sharpe chart.
-5. `export_powerbi.py` saves the tables for the dashboard to `dashboard/data`.
+This runs the whole project in order: data checks, ETL, SQL queries, metrics, all seven notebooks, the Power BI tables and the weekly report. It takes about two minutes and needs no internet connection. Add `--quick` to leave out the notebooks.
+
+Each step can also be run by itself:
+
+| Script | What it does |
+| --- | --- |
+| `data_ingestion.py` | Loads the raw files and writes a first data quality summary |
+| `etl_pipeline.py` | Cleans the 10 datasets, rebuilds the database and checks that every row loaded |
+| `run_queries.py` | Runs the 10 queries in `sql/queries.sql` |
+| `compute_metrics.py` | CAGR, Sharpe, Sortino, alpha, beta, maximum drawdown and the scorecard |
+| `advanced_metrics.py` | VaR, CVaR, cohorts, SIP continuity, sector concentration and rolling Sharpe |
+| `export_powerbi.py` | Saves the tables for the dashboard to `dashboard/data` |
 
 Other scripts:
 
-- `data_ingestion.py` loads the raw files and writes a first data quality summary.
 - `recommender.py` suggests three funds for a risk appetite: `python scripts/recommender.py Moderate`.
 - `live_nav_fetch.py` downloads live NAV data from mfapi.in (needs an internet connection).
 
@@ -90,13 +107,13 @@ It has four tabs: industry trends, fund comparison, investors and the fund recom
 
 ## Dashboard
 
-`dashboard/bluestock_mf_dashboard.pbix` opens in Power BI Desktop. It has four pages and a drill-through page for a single fund: right-click a fund in the scorecard table. `dashboard/Dashboard.pdf` shows the four pages without Power BI.
+`dashboard/bluestock_mf_dashboard.pbix` opens in Power BI Desktop, which is free. It has four pages and a drill-through page for a single fund: right-click a fund in the scorecard table. `dashboard/Dashboard.pdf` shows the four pages without Power BI.
 
 ## Database
 
 A star schema with 2 dimension tables (`dim_fund`, `dim_date`) and 9 fact tables, about 89,000 rows in all. Every table and column is described in `data_dictionary.md`.
 
-The `.db` file is not stored in GitHub. Run `etl_pipeline.py` to build it, which takes a few seconds.
+The `.db` file is not stored in GitHub. Run `python scripts/etl_pipeline.py` to build it, which takes a few seconds.
 
 ## Folders
 
@@ -110,7 +127,7 @@ The `.db` file is not stored in GitHub. Run `etl_pipeline.py` to build it, which
 | `sql` | Database schema and queries |
 | `dashboard` | Power BI file, its data tables and the list of measures |
 | `app` | Streamlit web app |
-| `reports` | Metric tables, charts, reports and the presentation |
+| `reports` | Final report, presentation, metric tables and charts |
 
 ## Data note
 

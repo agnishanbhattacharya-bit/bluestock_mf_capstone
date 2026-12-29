@@ -53,10 +53,12 @@ def load_data(db_path=DB_PATH):
 
 
 def daily_returns(prices):
+    """Day-to-day change in NAV or index value."""
     return (prices / prices.shift(1) - 1).dropna(how="all")
 
 
 def annualised_return(returns):
+    """Average daily return scaled to a year."""
     return (1 + returns).prod() ** (DAYS / returns.count()) - 1
 
 
@@ -69,11 +71,13 @@ def cagr(nav, years):
 
 
 def sharpe_ratio(returns):
+    """Annualised return above the risk-free rate per unit of volatility."""
     excess = returns.mean() - RISK_FREE / DAYS
     return excess / returns.std() * np.sqrt(DAYS)
 
 
 def sortino_ratio(returns):
+    """Like the Sharpe ratio, but only falls count as risk."""
     # downside deviation = std of the negative return days only, as in the brief
     excess = returns.mean() - RISK_FREE / DAYS
     return excess / returns.where(returns < 0).std() * np.sqrt(DAYS)
@@ -114,6 +118,7 @@ def max_drawdown(nav):
 
 
 def tracking_error(returns, market):
+    """Yearly volatility of the gap between fund and index returns."""
     return returns.sub(market.reindex(returns.index), axis=0).std() * np.sqrt(DAYS)
 
 
@@ -124,6 +129,7 @@ def rank_score(values, higher_is_better=True):
 
 
 def build_scorecard(funds, cagr_3yr, sharpe, alpha, drawdown):
+    """Weighted 0 to 100 score for each fund, best first."""
     parts = pd.DataFrame({
         "return_3yr": rank_score(cagr_3yr),
         "sharpe": rank_score(sharpe),
@@ -148,6 +154,7 @@ def build_scorecard(funds, cagr_3yr, sharpe, alpha, drawdown):
 
 
 def compute_all(funds, nav, index):
+    """Every metric table, by file name."""
     returns = daily_returns(nav)
     market = daily_returns(index)
 
@@ -182,6 +189,7 @@ def compute_all(funds, nav, index):
 
 
 def short_name(name):
+    """Scheme name without the plan and option."""
     return name.split(" - ")[0].replace(" Fund", "") + (" (Direct)" if "Direct" in name else "")
 
 
@@ -235,6 +243,7 @@ def benchmark_chart(nav, index, card, path=None):
 
 
 def save_tables(results):
+    """Write each table to reports/metrics."""
     METRICS_DIR.mkdir(parents=True, exist_ok=True)
     returns = results["returns"].rename_axis(index="date", columns="amfi_code")
     long = returns.stack().rename("daily_return").reset_index()
@@ -248,6 +257,7 @@ def save_tables(results):
 
 
 def main():
+    """Calculate the metrics, save them and draw the benchmark chart."""
     matplotlib.use("Agg")
     try:
         funds, nav, index = load_data()

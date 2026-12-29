@@ -28,6 +28,7 @@ def read_queries(path: Path = QUERIES_PATH) -> list[tuple[str, str]]:
 
 
 def run_all(db_path: Path = DB_PATH) -> list[tuple[str, str, pd.DataFrame]]:
+    """Run every query and return its title, SQL and result."""
     if not db_path.is_file():
         raise FileNotFoundError(f"{db_path} not found. Run scripts/etl_pipeline.py first.")
     with sqlite3.connect(db_path) as conn:
@@ -35,6 +36,7 @@ def run_all(db_path: Path = DB_PATH) -> list[tuple[str, str, pd.DataFrame]]:
 
 
 def to_markdown(df: pd.DataFrame) -> str:
+    """Turn a result into a Markdown table."""
     def cell(v):
         if pd.isna(v):
             return ""
@@ -47,6 +49,7 @@ def to_markdown(df: pd.DataFrame) -> str:
 
 
 def main() -> int:
+    """Run the queries and save the results as Markdown."""
     try:
         results = run_all()
     except (FileNotFoundError, sqlite3.Error, pd.errors.DatabaseError) as err:

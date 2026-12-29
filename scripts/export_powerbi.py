@@ -48,6 +48,7 @@ QUERIES = {
 
 
 def fund_tables(conn):
+    """Two tables with one row per scheme: details and metrics."""
     funds = pd.read_sql("SELECT * FROM dim_fund", conn, index_col="amfi_code")
     aum = pd.read_sql("SELECT amfi_code, aum_crore FROM fact_performance", conn,
                       index_col="amfi_code")
@@ -64,6 +65,7 @@ def fund_tables(conn):
 
 
 def date_table(conn):
+    """Calendar with every day of every year in the data."""
     dates = pd.read_sql("SELECT date FROM dim_date", conn, parse_dates=["date"])["date"]
     # Power BI needs every day of every year, without gaps
     days = pd.date_range(f"{dates.min().year}-01-01", f"{dates.max().year}-12-31")
@@ -80,6 +82,7 @@ def date_table(conn):
 
 
 def main():
+    """Save every dashboard table to dashboard/data."""
     if not DB_PATH.is_file():
         print(f"ERROR: {DB_PATH} not found. Run etl_pipeline.py first.", file=sys.stderr)
         return 1

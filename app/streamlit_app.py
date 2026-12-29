@@ -32,6 +32,7 @@ st.set_page_config(page_title="Bluestock mutual funds", layout="wide",
 
 @st.cache_data
 def load():
+    """Read every table the app uses. Cached, so it runs once."""
     nav = pd.read_csv(DATA / "clean_nav.csv", dtype=CODE, parse_dates=["nav_date"])
     index = pd.read_csv(DATA / "clean_benchmarks.csv", parse_dates=["date"])
     card = pd.read_csv(METRICS / "fund_scorecard.csv", dtype=CODE).set_index("amfi_code")
@@ -54,6 +55,7 @@ def load():
 
 
 def style(fig, height=380, legend=False):
+    """Give a chart the project colours and a plain background."""
     fig.update_layout(template="plotly_white", height=height, showlegend=legend,
                       margin=dict(l=10, r=10, t=50, b=10), title_font_color="#012970",
                       legend=dict(orientation="h", y=-0.15, title=""))
@@ -64,10 +66,12 @@ def style(fig, height=380, legend=False):
 
 
 def show(fig, **kwargs):
+    """Draw a chart across the full width of the page."""
     st.plotly_chart(style(fig, **kwargs))
 
 
 def industry_tab(d):
+    """AUM by fund house, SIP inflows and category inflows."""
     aum, sip, folios = d["aum"], d["sip"], d["folios"]
     latest = aum[aum["date"] == aum["date"].max()]
     last, year_ago = sip.iloc[-1], sip.iloc[-13]
@@ -108,6 +112,7 @@ def industry_tab(d):
 
 
 def funds_tab(d):
+    """Compare funds by NAV, risk and return."""
     card, nav, index = d["card"], d["nav"], d["index"]
     a, b, c = st.columns(3)
     houses = a.multiselect("Fund house", sorted(card["fund_house"].unique()))
@@ -162,6 +167,7 @@ def funds_tab(d):
 
 
 def investors_tab(d):
+    """Transactions by state, age group and type."""
     tx = d["tx"]
     a, b, c = st.columns(3)
     states = a.multiselect("State", sorted(tx["state"].unique()))
@@ -207,6 +213,7 @@ def investors_tab(d):
 
 
 def recommender_tab():
+    """Three funds for a chosen risk appetite."""
     st.write("Shows the three funds with the best past Sharpe ratio for a risk appetite.")
     appetite = st.radio("Risk appetite", list(RISK_GRADES), index=1, horizontal=True)
     top = recommend(load_funds(), appetite)
@@ -222,6 +229,7 @@ def recommender_tab():
 
 
 def main():
+    """Page title and the four tabs."""
     data = load()
     st.logo(str(ROOT / "dashboard" / "brand" / "bluestock_logo.png"), size="large")
     st.title("Mutual fund explorer")

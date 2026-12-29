@@ -26,11 +26,13 @@ KEY_FUNDS = ["119551", "120503", "118632", "119092", "120841"]
 
 
 def load_transactions():
+    """Cleaned investor transactions."""
     return pd.read_csv(DATA_DIR / "clean_transactions.csv", dtype={"amfi_code": str},
                        parse_dates=["transaction_date"])
 
 
 def load_holdings():
+    """Cleaned portfolio holdings."""
     return pd.read_csv(DATA_DIR / "clean_holdings.csv", dtype={"amfi_code": str})
 
 
@@ -42,12 +44,14 @@ def var_cvar(returns, level=0.05):
 
 
 def rolling_sharpe(returns, window=WINDOW):
+    """Annualised Sharpe ratio over a moving window."""
     # the brief's formula, which leaves out the risk-free rate
     rolling = returns.rolling(window)
     return (rolling.mean() / rolling.std() * np.sqrt(DAYS)).dropna(how="all")
 
 
 def add_cohort(tx):
+    """Add each investor's first transaction date and its year."""
     first = tx.groupby("investor_id")["transaction_date"].transform("min")
     return tx.assign(first_date=first, cohort=first.dt.year)
 
@@ -127,6 +131,7 @@ def rolling_sharpe_chart(rolling, funds, path=None):
 
 
 def main():
+    """Calculate every table and save them to reports/metrics."""
     matplotlib.use("Agg")
     try:
         funds, nav, _ = load_data()
