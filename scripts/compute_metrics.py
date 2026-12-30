@@ -134,9 +134,9 @@ def rank_score(values, higher_is_better=True):
     return (ranks - 1) / (len(values) - 1) * 100
 
 
-def build_scorecard(funds, cagr_3yr, sharpe, alpha, drawdown):
-    """Weighted 0 to 100 score for each fund, best first."""
-    parts = pd.DataFrame({
+def score_parts(funds, cagr_3yr, sharpe, alpha, drawdown):
+    """The five 0 to 100 parts of the score."""
+    return pd.DataFrame({
         "return_3yr": rank_score(cagr_3yr),
         "sharpe": rank_score(sharpe),
         "alpha": rank_score(alpha),
@@ -144,9 +144,18 @@ def build_scorecard(funds, cagr_3yr, sharpe, alpha, drawdown):
         # drawdowns are negative, so the highest value is the smallest fall
         "drawdown": rank_score(drawdown),
     })
+
+
+def total_score(parts):
+    """Weighted total. Rounded so that equal scores get the same rank."""
+    return sum(parts[name] * weight for name, weight in WEIGHTS.items()).round(6)
+
+
+def build_scorecard(funds, cagr_3yr, sharpe, alpha, drawdown):
+    """Weighted 0 to 100 score for each fund, best first."""
+    parts = score_parts(funds, cagr_3yr, sharpe, alpha, drawdown)
     card = funds[INFO].copy()
-    card["score"] = sum(parts[name] * weight for name, weight in WEIGHTS.items())
-    card["score"] = card["score"].round(6)  # so equal scores get the same rank
+    card["score"] = total_score(parts)
     card["rank"] = card["score"].rank(ascending=False, method="min").astype(int)
     card["rank_in_sub_category"] = (card.groupby("sub_category")["score"]
                                     .rank(ascending=False, method="min").astype(int))
@@ -157,6 +166,47 @@ def build_scorecard(funds, cagr_3yr, sharpe, alpha, drawdown):
     card["max_drawdown_pct"] = drawdown
     card = card.join(parts.add_suffix("_score"))
     return card.sort_values(["rank", "sharpe_ratio"], ascending=[True, False])
+
+
+def score_ranks(funds, returns, market):
+    """Rank of each fund on the scorecard, straight from daily returns."""
+    start = pd.DataFrame(1.0, index=[-1], columns=returns.columns)
+    growth = pd.concat([start, (1 + returns.reset_index(drop=True)).cumprod()])
+    market = market.reset_index(drop=True)
+    gaps = market - market.mean()
+    beta = returns.reset_index(drop=True).mul(gaps, axis=0).sum() / (gaps ** 2).sum()
+    alpha = (returns.mean() - beta * market.mean()) * DAYS * 100
+    drawdown = (growth / growth.cummax() - 1).min() * 100
+    parts = score_parts(funds, cagr(growth, 3), sharpe_ratio(returns), alpha, drawdown)
+    return total_score(parts).rank(ascending=False, method="min")
+
+
+def reshuffled_ranks(funds, returns, market, draws=2000, block=20, seed=1):
+    """Scorecard ranks on histories made by redrawing blocks of 20 days.
+
+    One row per redrawn history, one column per fund. Every fund and the index
+    get the same days, and a block can be drawn more than once.
+    """
+    rng = np.random.default_rng(seed)
+    days = len(returns)
+    market = market.reindex(returns.index)
+    rows = []
+    for _ in range(draws):
+        starts = rng.integers(0, days - block + 1, size=days // block + 1)
+        picked = (starts[:, None] + np.arange(block)).ravel()[:days]
+        rows.append(score_ranks(funds, returns.iloc[picked], market.iloc[picked]))
+    return pd.DataFrame(rows).reset_index(drop=True)
+
+
+def rank_certainty(card, ranks):
+    """How far each fund's rank moves across the redrawn histories."""
+    return card[["scheme_name", "sub_category", "score", "rank"]].assign(
+        rank_low=ranks.quantile(0.05),
+        rank_middle=ranks.median(),
+        rank_high=ranks.quantile(0.95),
+        first_pct=(ranks == 1).mean() * 100,
+        top_10_pct=(ranks <= 10).mean() * 100,
+    )
 
 
 def compute_all(funds, nav, index):
@@ -202,6 +252,7 @@ def short_name(name):
 
 def benchmark_chart(nav, index, card, path=None):
     """Top 5 funds and the two Nifty indices over 3 years, all starting at 100."""
+    import matplotlib.dates as mdates
     import matplotlib.pyplot as plt
 
     top = card.index[:5]
@@ -212,7 +263,7 @@ def benchmark_chart(nav, index, card, path=None):
     bench = bench / bench.iloc[0] * 100
 
     colours = ["#4154F1", "#F5950D", "#0E9F8E", "#C026A3", "#8A5A12"]
-    fig, ax = plt.subplots(figsize=(11, 5.8))
+    fig, ax = plt.subplots(figsize=(9, 5.2))
     ends = []
     for code, colour in zip(top, colours):
         ax.plot(lines.index, lines[code], color=colour, lw=1.8)
@@ -224,25 +275,27 @@ def benchmark_chart(nav, index, card, path=None):
     # label each line at its end, nudging labels apart where they would overlap
     ends.sort()
     low, high = ax.get_ylim()
-    gap, y = (high - low) * 0.048, None
+    gap, y = (high - low) * 0.058, None
     for value, label, colour in ends:
         y = value if y is None else max(value, y + gap)
         ax.annotate(f"{label}  {value:.0f}", xy=(lines.index[-1], value),
                     xytext=(lines.index[-1] + pd.Timedelta(days=22), y), color="#1F2937",
-                    va="center", fontsize=9.5, annotation_clip=False,
+                    va="center", fontsize=11, annotation_clip=False,
                     arrowprops={"arrowstyle": "-", "color": colour, "lw": 1.2})
 
     ax.set_title("Top 5 funds by score against Nifty 50 and Nifty 100", loc="left",
                  fontsize=13, color="#012970", pad=24)
-    ax.text(0, 1.02, f"Value of Rs. 100 invested on {funds.index[0]:%d %b %Y}", fontsize=10,
+    ax.text(0, 1.02, f"Value of Rs. 100 invested on {funds.index[0]:%d %b %Y}", fontsize=11,
             transform=ax.transAxes, color="#4B5563")
     ax.axhline(100, color="#9CA3AF", lw=0.8)
     ax.grid(axis="y", color="#E5E7EB", lw=0.7)
     ax.set_axisbelow(True)
     ax.spines[["top", "right", "left"]].set_visible(False)
-    ax.tick_params(length=0, colors="#4B5563")
+    ax.tick_params(length=0, colors="#4B5563", labelsize=10.5)
+    ax.set_xticks(pd.date_range(funds.index[0], funds.index[-1], freq="6MS"))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     ax.margins(x=0)
-    fig.subplots_adjust(right=0.74, left=0.05, top=0.87, bottom=0.07)
+    fig.subplots_adjust(right=0.67, left=0.06, top=0.86, bottom=0.08)
     if path:
         path.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(path, dpi=150)

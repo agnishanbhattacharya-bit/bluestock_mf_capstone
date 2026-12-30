@@ -1,4 +1,4 @@
-# Python 3.11 or 3.12. sqlite3 is part of Python, so it is not listed.
+# Python 3.11, 3.12 or 3.13. sqlite3 is part of Python, so it is not listed.
 pandas>=2.0
 numpy>=1.24
 matplotlib>=3.7

@@ -6,26 +6,34 @@ It takes ten mutual fund datasets, cleans them, loads them into a SQLite databas
 
 | Start here | |
 | --- | --- |
-| Report | `reports/Final_Report.pdf` |
-| Presentation | `reports/Bluestock_MF_Presentation.pptx` |
-| Dashboard | `dashboard/bluestock_mf_dashboard.pbix`, or `dashboard/Dashboard.pdf` without Power BI |
+| Report | [Final_Report.pdf](reports/Final_Report.pdf) |
+| Presentation | [Bluestock_MF_Presentation.pptx](reports/Bluestock_MF_Presentation.pptx) |
+| Dashboard | [Power BI file](dashboard/bluestock_mf_dashboard.pbix), or [Dashboard.pdf](dashboard/Dashboard.pdf) without Power BI |
 | Web app | https://bluestockcapstone.streamlit.app |
+
+The web app goes to sleep when nobody has used it for a while. If you see a sleep page, press the button on it and wait about 30 seconds.
+
+![First page of the Power BI dashboard: industry totals and AUM by fund house](dashboard/page_1_industry_overview.png)
 
 ## Main results
 
 - Monthly SIP inflow grew 2.7 times in four years, to Rs. 31,002 crore in December 2025.
 - SBI is the largest of the ten fund houses with Rs. 12.5 lakh crore. Mirae Asset grew fastest, by 176% since March 2022.
-- Mirae Asset Large Cap ranks first on the fund scorecard with 84 out of 100.
+- SIPs are 60% of investor transactions but only 6% of the money.
+- Mirae Asset Large Cap has the highest score, 84 out of 100, but the order isn't reliable. When the history is redrawn 2,000 times, it comes first in 12% of them and its rank runs from 1 to 20.
 - A Regular plan costs 0.73 percentage points a year more than the Direct plan of the same fund, about Rs. 3.5 lakh over 20 years on a Rs. 5,000 monthly SIP. Some costs in the data look too high, so check them against AMFI first.
-- The NAV data is partly simulated, so fund rankings describe this dataset only. See the data note at the end.
+- The NAV data is partly simulated, so the rankings describe this dataset only. See the data note at the end.
 
 ## Setup
 
-Needs Python 3.11 or 3.12.
+Needs Python 3.11, 3.12 or 3.13.
 
 ```
 python -m venv .venv
-.venv\Scripts\activate
+
+.venv\Scripts\activate          (Windows)
+source .venv/bin/activate       (Mac or Linux)
+
 pip install -r requirements.txt
 ```
 
@@ -35,7 +43,7 @@ pip install -r requirements.txt
 python run_pipeline.py
 ```
 
-This runs the whole project in order: data checks, ETL, SQL queries, metrics, all seven notebooks, the Power BI tables and the weekly report. It takes about two minutes and needs no internet connection. Add `--quick` to leave out the notebooks.
+This runs the whole project in order: data checks, ETL, SQL queries, metrics, formula tests, all seven notebooks, the Power BI tables and the weekly report. It takes about two minutes and needs no internet connection. Add `--quick` to leave out the notebooks.
 
 Each step can also be run by itself:
 
@@ -52,6 +60,14 @@ Other scripts:
 
 - `recommender.py` suggests three funds for a risk appetite: `python scripts/recommender.py Moderate`.
 - `live_nav_fetch.py` downloads live NAV data from mfapi.in (needs an internet connection).
+
+## Tests
+
+```
+python -m unittest discover tests
+```
+
+These check CAGR, Sharpe, drawdown, alpha, beta, VaR and the score on small examples worked out by hand. They take a few seconds.
 
 ## Daily NAV update
 
@@ -87,7 +103,7 @@ EMAIL_TO=person@example.com
 | `02_data_cleaning` | Checks and fixes for each file |
 | `02_sql_analysis` | The 10 SQL queries with charts |
 | `03_eda_analysis` | 20 charts and 10 findings |
-| `04_performance_analytics` | Returns, Sharpe, alpha, beta, drawdown, scorecard |
+| `04_performance_analytics` | Returns, Sharpe, alpha, beta, drawdown, scorecard and how certain the ranking is |
 | `05_advanced_analytics` | VaR, rolling Sharpe, cohorts, SIP continuity, recommender, sector HHI |
 | `06_portfolio_simulations` | Monte Carlo projection and efficient frontier |
 
@@ -124,6 +140,7 @@ The `.db` file is not stored in GitHub. Run `python scripts/etl_pipeline.py` to 
 | `data/db` | The SQLite database (not in GitHub) |
 | `notebooks` | Analysis notebooks, numbered in order |
 | `scripts` | Python scripts |
+| `tests` | Checks for the main formulas |
 | `sql` | Database schema and queries |
 | `dashboard` | Power BI file, its data tables and the list of measures |
 | `app` | Streamlit web app |

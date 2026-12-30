@@ -1,4 +1,4 @@
-"""Run the whole project: cleaning, database, metrics, notebooks and reports.
+"""Run the whole project: cleaning, database, metrics, tests, notebooks and reports.
 
     python run_pipeline.py           everything, about 2 minutes
     python run_pipeline.py --quick   leaves out the notebooks
@@ -32,6 +32,7 @@ def build_steps(quick=False):
     """List of (title, command) in the order they have to run."""
     python = sys.executable
     steps = [(title, [python, f"scripts/{name}"]) for title, name in SCRIPTS_BEFORE]
+    steps.append(("Test the main formulas", [python, "-m", "unittest", "discover", "tests"]))
     if not quick:
         for path in sorted((PROJECT_ROOT / "notebooks").glob("*.ipynb")):
             steps.append((f"Run notebook {path.stem}",

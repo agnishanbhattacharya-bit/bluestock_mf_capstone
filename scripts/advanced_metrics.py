@@ -112,12 +112,12 @@ def rolling_sharpe_chart(rolling, funds, path=None):
     """One panel per fund, with the other funds in grey."""
     import matplotlib.pyplot as plt
 
-    fig, axes = plt.subplots(len(rolling.columns), 1, figsize=(10, 9), sharex=True, sharey=True)
+    fig, axes = plt.subplots(len(rolling.columns), 1, figsize=(7.6, 6.2), sharex=True, sharey=True)
     for ax, code in zip(axes, rolling):
         ax.plot(rolling.drop(columns=code), color="#D1D5DB", lw=0.8)
         ax.plot(rolling[code], color="#4154F1", lw=1.8)
         ax.axhline(0, color="#6B7280", lw=0.8)
-        ax.set_title(short_name(funds.loc[code, "scheme_name"]), loc="left", fontsize=10,
+        ax.set_title(short_name(funds.loc[code, "scheme_name"]), loc="left", fontsize=11.5,
                      color="#012970")
         ax.spines[["top", "right"]].set_visible(False)
         ax.margins(x=0)

@@ -67,7 +67,8 @@ def style(fig, height=380, legend=False):
 
 def show(fig, **kwargs):
     """Draw a chart across the full width of the page."""
-    st.plotly_chart(style(fig, **kwargs))
+    # no button bar, because it covers the chart title on a phone
+    st.plotly_chart(style(fig, **kwargs), config={"displayModeBar": False})
 
 
 def industry_tab(d):
